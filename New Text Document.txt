@@ -1,0 +1,650 @@
+<html lang="en" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DirectNest - Own Your Bookings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Geist', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            lime: '#c1ff72',
+                            dark: '#171717',
+                        }
+                    },
+                    animation: {
+                        'clip-in': 'clipIn 1.2s cubic-bezier(0.25, 1, 0.5, 1) both',
+                        'fade-up': 'fadeUp 0.8s ease-out forwards',
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        clipIn: {
+                            '0%': { opacity: '0', clipPath: 'inset(0 0 100% 0)' },
+                            '100%': { opacity: '1', clipPath: 'inset(0 0 0 0)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .grid-lines {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+        }
+        @property --angle-1 { syntax: "<angle>"; inherits: false; initial-value: -75deg; }
+        @property --angle-2 { syntax: "<angle>"; inherits: false; initial-value: -45deg; }
+        .glass-button {
+            background: linear-gradient(-75deg, rgba(193, 255, 114, 0.1), rgba(255, 255, 255, 0.5), rgba(193, 255, 114, 0.1));
+            box-shadow: inset 0 0.125em 0.125em rgba(0, 0, 0, 0.05), inset 0 -0.125em 0.125em rgba(255, 255, 255, 0.5), 0 0.25em 0.125em -0.125em rgba(0, 0, 0, 0.2), 0 0 0.1em 0.25em rgba(193, 255, 114, 0.4) inset, 0 0 0 0 rgba(255, 255, 255, 1);
+            backdrop-filter: blur(4px);
+            transition: all 400ms cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .glass-button:hover { transform: scale(0.98); }
+        .button-shine {
+            position: absolute; inset: 0; border-radius: 999px; width: calc(100% - 1px); height: calc(100% - 1px); top: 0.5px; left: 0.5px;
+            background: linear-gradient(var(--angle-2), rgba(255, 255, 255, 0) 0%, rgba(193, 255, 114, 0.5) 40% 50%, rgba(255, 255, 255, 0) 55%);
+            mix-blend-mode: screen; pointer-events: none; background-size: 200% 200%; background-position: 0% 50%; background-repeat: no-repeat;
+            transition: background-position 500ms, --angle-2 500ms;
+        }
+        .glass-button:hover .button-shine { background-position: 25% 50%; }
+        
+        /* Timeline styling */
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 1.25rem;
+            top: 2rem;
+            bottom: 0;
+            width: 2px;
+            background: #e5e5e5;
+            z-index: 0;
+        }
+        @media (min-width: 768px) {
+            .timeline-line::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+        .timeline-item:last-child .timeline-line::before {
+            display: none;
+        }
+    </style>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&amp;display=swap">
+    
+</head>
+<body class="min-h-screen overflow-x-hidden selection:bg-[#c1ff72] selection:text-neutral-900 text-neutral-900 font-sans bg-neutral-100 relative antialiased">
+
+    <!-- Navigation Bar -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-panel border-b border-neutral-200/50">
+        <div class="max-w-[1400px] mx-auto px-6 h-16 lg:h-20 flex items-center justify-between">
+            <a href="#" class="block text-xl lg:text-2xl font-semibold tracking-tight font-display text-neutral-900">
+                DirectNest
+            </a>
+            <nav class="hidden lg:flex gap-x-8 items-center font-display">
+                <a href="#how-it-works" class="hover:text-neutral-900 transition-colors text-sm font-medium text-neutral-500">How It Works</a>
+                <a href="#our-work" class="hover:text-neutral-900 transition-colors text-sm font-medium text-neutral-500">Our Work</a>
+                <a href="#pricing" class="hover:text-neutral-900 transition-colors text-sm font-medium text-neutral-500">Pricing</a>
+                <a href="#faq" class="hover:text-neutral-900 transition-colors text-sm font-medium text-neutral-500">FAQ</a>
+            </nav>
+            <div class="flex items-center">
+                <a href="#audit" class="bg-neutral-900 text-[#c1ff72] hover:bg-neutral-800 transition-all font-medium px-4 py-2 lg:px-5 lg:py-2.5 rounded-full text-xs lg:text-sm flex items-center gap-2 group">
+                    Book Free Audit
+                    <iconify-icon icon="solar:arrow-right-linear" style="stroke-width: 1.5;" class="group-hover:translate-x-1 transition-transform"></iconify-icon>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Background Grid -->
+    <div class="fixed grid-lines w-full h-[100vh] top-0 right-0 left-0 pointer-events-none z-0"></div>
+
+    <div class="relative z-10 flex flex-col min-h-screen pt-16 lg:pt-20">
+        <main class="flex-1 w-full">
+
+            <!-- HERO SECTION -->
+            <section class="px-6 lg:px-12 pt-12 pb-16 lg:pt-24 lg:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 min-h-[75vh] max-w-[1400px] mx-auto items-center">
+                <div class="animate-clip-in lg:col-span-7 space-y-6" style="animation-delay: 0.1s">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium bg-white border-neutral-200 text-neutral-600 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-[#c1ff72] animate-pulse"></span>
+                        For Airbnb &amp; Vrbo Hosts
+                    </div>
+                    <h1 class="leading-[1.05] text-5xl lg:text-7xl xl:text-[5rem] font-medium text-neutral-900 tracking-tight font-display">
+                        Stop Paying Commission Fees.<br>
+                        <span class="text-neutral-500 relative inline-block mt-2">Own Your Bookings.</span>
+                    </h1>
+                    <p class="leading-relaxed text-lg lg:text-xl font-normal text-neutral-500 max-w-2xl">
+                        We build beautiful direct booking websites for short-term rental hosts — so you keep more of every booking, own your guest relationships, and run a business that's truly yours.
+                    </p>
+                    <div class="flex items-center gap-3 text-sm font-medium text-neutral-700 pb-2">
+                        <iconify-icon icon="solar:check-circle-linear" class="text-[#84cc16] text-lg"></iconify-icon>
+                        Live in 7 days. Pays for itself in 2 bookings.
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2 items-start sm:items-center">
+                        <a href="#audit" class="glass-button all-unset cursor-pointer outline-none focus:outline-none z-30 pointer-events-auto text-base rounded-full relative group w-full sm:w-auto text-center">
+                            <span class="button-text block select-none text-base lg:text-lg font-semibold text-neutral-900 tracking-tight px-8 py-4 relative flex items-center justify-center gap-2">
+                                Book Your Free Audit
+                                <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                            </span>
+                            <div class="button-shine"></div>
+                        </a>
+                        <a href="#our-work" class="flex items-center justify-center gap-2 px-6 py-4 text-sm font-medium text-neutral-500 hover:text-neutral-900 transition-colors w-full sm:w-auto">
+                            See a live example <iconify-icon icon="solar:arrow-down-linear"></iconify-icon>
+                        </a>
+                    </div>
+                    <p class="text-xs text-neutral-400 font-medium pt-2">
+                        No tech skills needed. No long-term contracts. Just more money in your pocket.
+                    </p>
+                </div>
+
+                <!-- Hero Visual (Floating Cards) -->
+                <div class="lg:col-span-5 flex flex-col animate-fade-up mt-8 lg:mt-0 relative justify-center" style="animation-delay: 0.3s">
+                    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] bg-[#c1ff72] opacity-20 blur-[100px] rounded-full pointer-events-none"></div>
+                    <div class="relative space-y-4">
+                        <!-- Card 1 -->
+                        <div class="glass-panel p-4 rounded-xl flex items-center gap-4 animate-float shadow-lg lg:ml-0 max-w-sm mx-auto w-full" style="animation-delay: 0s;">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center border shrink-0 bg-lime-50 text-[#84cc16] border-lime-100">
+                                <iconify-icon icon="solar:wallet-money-linear" width="20"></iconify-icon>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-center mb-0.5">
+                                    <p class="text-sm font-medium text-neutral-900 tracking-tight">New Direct Booking</p>
+                                    <span class="text-xs font-semibold text-[#84cc16]">+$1,250</span>
+                                </div>
+                                <p class="text-xs text-neutral-500 truncate">0% platform commission</p>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="glass-panel p-4 rounded-xl flex items-center gap-4 animate-float shadow-lg lg:ml-8 max-w-sm mx-auto w-full" style="animation-delay: 1.5s;">
+                            <div class="flex shrink-0 bg-[#c1ff72] w-10 h-10 border rounded-full items-center justify-center text-neutral-900 border-lime-400">
+                                <iconify-icon icon="solar:user-rounded-linear" width="20"></iconify-icon>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-center mb-0.5">
+                                    <p class="text-sm font-medium text-neutral-900 tracking-tight">Guest Details Captured</p>
+                                    <span class="text-[10px] text-neutral-400">Just now</span>
+                                </div>
+                                <p class="text-xs text-neutral-500 truncate">Email &amp; phone added to CRM</p>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="glass-panel p-4 rounded-xl flex items-center gap-4 animate-float shadow-lg lg:-ml-4 max-w-sm mx-auto w-full" style="animation-delay: 2.5s;">
+                            <div class="w-10 h-10 rounded-full text-[#c1ff72] flex items-center justify-center border shrink-0 bg-neutral-900 border-neutral-800">
+                                <iconify-icon icon="solar:calendar-minimalistic-linear" width="20"></iconify-icon>
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex justify-between items-center mb-0.5">
+                                    <p class="text-sm font-medium text-neutral-900 tracking-tight">Calendar Synced</p>
+                                </div>
+                                <p class="text-xs text-neutral-500 truncate">Airbnb &amp; Vrbo updated instantly</p>
+                            </div>
+                            <span class="text-[10px] px-2 py-0.5 rounded border font-medium bg-neutral-900 text-white border-neutral-700">Active</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- WHITE BACKGROUND SECTION -->
+            <div class="bg-white w-full z-20 rounded-t-[40px] pt-20 pb-12 relative shadow-[0_-20px_40px_rgba(0,0,0,0.02)]">
+
+                <!-- THE PROBLEM SECTION -->
+                <section class="max-w-[1400px] mx-auto px-6 lg:px-12 w-full mb-24">
+                    <div class="text-center mb-16 max-w-3xl mx-auto space-y-6">
+                        <span class="text-[#84cc16] font-semibold tracking-wide text-xs uppercase font-display">The Problem</span>
+                        <h2 class="text-4xl lg:text-5xl font-medium text-neutral-900 tracking-tight font-display leading-tight">
+                            You're Working Hard.<br>
+                            <span class="text-neutral-400">Airbnb Is Getting Rich.</span>
+                        </h2>
+                        <div class="text-neutral-500 text-base lg:text-lg leading-relaxed space-y-4 text-left md:text-center mt-6">
+                            <p>Every time a guest books your property through Airbnb or Vrbo, you hand over 15–20% of your revenue to a platform you don't control.</p>
+                            <p>On a property doing $70,000 a year, that's over $10,000 walking out of your pocket. Every single year. Without fail.</p>
+                            <p>And it doesn't stop there. Airbnb owns the guest relationship — not you. They can change their fees tomorrow, update their algorithm next week, or delist your property for any reason. You've built something valuable on a foundation you don't own.</p>
+                            <p class="font-medium text-neutral-900 pt-2">There's a better way.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-8 bg-neutral-50 border border-neutral-200 rounded-3xl hover:shadow-md transition-shadow">
+                            <h3 class="text-4xl lg:text-5xl font-medium text-neutral-900 tracking-tight font-display mb-4">$10,500+</h3>
+                            <p class="text-neutral-600 text-sm leading-relaxed font-medium">Average annual host fees paid to Airbnb on a $70K/year property</p>
+                        </div>
+                        <div class="p-8 bg-neutral-50 border border-neutral-200 rounded-3xl hover:shadow-md transition-shadow">
+                            <h3 class="text-4xl lg:text-5xl font-medium text-neutral-900 tracking-tight font-display mb-4">0%</h3>
+                            <p class="text-neutral-600 text-sm leading-relaxed font-medium">Of your Airbnb guests' contact details you actually own</p>
+                        </div>
+                        <div class="p-8 bg-neutral-50 border border-neutral-200 rounded-3xl hover:shadow-md transition-shadow">
+                            <h3 class="text-4xl lg:text-5xl font-medium text-neutral-900 tracking-tight font-display mb-4">100%</h3>
+                            <p class="text-neutral-600 text-sm leading-relaxed font-medium">Of your business at risk if Airbnb changes its rules tomorrow</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- THE SOLUTION SECTION -->
+                <section class="max-w-[1400px] mx-auto px-6 lg:px-12 w-full mb-24 bg-neutral-50 rounded-[40px] py-16 lg:py-24 border border-neutral-200/60">
+                    <div class="text-center mb-16 max-w-3xl mx-auto space-y-6">
+                        <span class="text-[#84cc16] font-semibold tracking-wide text-xs uppercase font-display">The Solution</span>
+                        <h2 class="text-4xl lg:text-5xl font-medium text-neutral-900 tracking-tight font-display leading-tight">
+                            Your Property. Your Brand.<br>
+                            Your Bookings.
+                        </h2>
+                        <div class="text-neutral-500 text-base leading-relaxed space-y-4 text-left md:text-center mt-6">
+                            <p>DirectNest builds you a professional direct booking website — a home base for your rental business that you own completely.</p>
+                            <p>Guests find you through Google, return visits, referrals, and your social media. They book directly with you. No platform sits between you and your revenue. No commission taken. No algorithm deciding your fate.</p>
+                            <p>We handle everything — design, build, booking integration, payment setup, and launch. You fill out one form. We do the rest. Your site is live in 7 days.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                        <div class="bg-white p-8 rounded-3xl border border-neutral-200 shadow-sm relative overflow-hidden group">
+                            <div class="w-12 h-12 bg-neutral-100 rounded-2xl flex items-center justify-center text-neutral-900 mb-6 group-hover:scale-110 transition-transform">
+                                <iconify-icon icon="solar:home-smile-linear" width="24"></iconify-icon>
+                            </div>
+                            <h3 class="text-xl font-medium text-neutral-900 tracking-tight font-display mb-3">Your Own Brand</h3>
+                            <p class="text-neutral-500 text-sm leading-relaxed">A professional website that looks and feels like a luxury experience — designed around your property, your story, and your guests.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-3xl border border-neutral-200 shadow-sm relative overflow-hidden group">
+                            <div class="w-12 h-12 bg-[#c1ff72]/20 rounded-2xl flex items-center justify-center text-[#65a30d] mb-6 group-hover:scale-110 transition-transform">
+                                <iconify-icon icon="solar:wallet-money-linear" width="24"></iconify-icon>
+                            </div>
+                            <h3 class="text-xl font-medium text-neutral-900 tracking-tight font-display mb-3">Zero Commission Bookings</h3>
+                            <p class="text-neutral-500 text-sm leading-relaxed">Every direct booking puts 15–20% more money in your pocket compared to the same booking through Airbnb or Vrbo.</p>
+                        </div>
+                        <div class="bg-neutral-900 p-8 rounded-3xl border border-neutral-800 shadow-sm relative overflow-hidden group">
+                            <div class="w-12 h-12 bg-neutral-800 rounded-2xl flex items-center justify-center text-[#c1ff72] mb-6 group-hover:scale-110 transition-transform">
+                                <iconify-icon icon="solar:bolt-linear" width="24"></iconify-icon>
+                            </div>
+                            <h3 class="text-xl font-medium text-white tracking-tight font-display mb-3">Live in 7 Days</h3>
+                            <p class="text-neutral-400 text-sm leading-relaxed">From onboarding form to live website in one week. No technical knowledge required on your end. We build it. You launch it.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- LIVE DEMO / PORTFOLIO -->
+                <section id="our-work" class="max-w-[1400px] mx-auto px-6 lg:px-12 mb-24">
+                    <div class="text-center mb-12 max-w-3xl mx-auto space-y-4">
+                        <span class="text-[#84cc16] font-semibold tracking-wide text-xs uppercase font-display">Our Work</span>
+                        <h2 class="text-4xl lg:text-5xl font-medium text-neutral-900 tracking-tight font-display">See Exactly What We Build</h2>
+                        <p class="text-neutral-500 text-base leading-relaxed">This is a live, fully functional direct booking website we built for a Nashville vacation rental host. Every feature you see is included in your site.</p>
+                    </div>
+
+                    <!-- Browser Mockup -->
+                    <div class="rounded-3xl border border-neutral-200 bg-white shadow-xl overflow-hidden mb-12 transform transition-transform hover:-translate-y-1 duration-500">
+                        <div class="bg-neutral-100 border-b border-neutral-200 px-4 py-3 flex items-center gap-2">
+                            <div class="flex gap-1.5">
+                                <div class="w-3 h-3 rounded-full bg-red-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-amber-400"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-400"></div>
+                            </div>
+                            <div class="mx-auto bg-white border border-neutral-200 rounded-md px-4 py-1 flex items-center gap-2 text-xs text-neutral-400 font-medium w-64 justify-center">
+                                <iconify-icon icon="solar:lock-keyhole-minimalistic-linear"></iconify-icon> obsidian123.vercel.app
+                            </div>
+                        </div>
+                        <div class="aspect-video w-full bg-neutral-900 relative overflow-hidden flex items-center justify-center group">
+                            <!-- Placeholder for Demo Image -->
+                            <div class="absolute inset-0 bg-neutral-800">
+                                <div class="w-full h-full opacity-30" style="background-image: url('https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?q=80&amp;w=2670&amp;auto=format&amp;fit=crop'); background-size: cover; background-position: center;"></div>
+                            </div>
+                            <a href="#" class="relative z-10 bg-white/10 backdrop-blur-md border border-white/20 text-white font-medium px-6 py-3 rounded-full flex items-center gap-2 hover:bg-white/20 transition-all opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 duration-300">
+                                View Live Site <iconify-icon icon="solar:global-linear"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h3 class="text-2xl font-medium text-neutral-900 tracking-tight font-display mb-6">What's inside every DirectNest website:</h3>
+                            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-4 gap-x-6 text-sm text-neutral-600">
+                                <li class="flex items-start gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#84cc16] text-lg shrink-0 mt-0.5"></iconify-icon> Stunning property homepage</li>
+                                <li class="flex items-start gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#84cc16] text-lg shrink-0 mt-0.5"></iconify-icon> Real-time availability calendar</li>
+                                <li class="flex items-start gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#84cc16] text-lg shrink-0 mt-0.5"></iconify-icon> Instant secure booking</li>
+                                <li class="flex items-start gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#84cc16] text-lg shrink-0 mt-0.5"></iconify-icon> Mobile-optimised design</li>
+                                <li class="flex items-start gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#84cc16] text-lg shrink-0 mt-0.5"></iconify-icon> Guest reviews section</li>
+                                <li class="flex items-start gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#84cc16] text-lg shrink-0 mt-0.5"></iconify-icon> Full photo gallery</li>
+                                <li class="flex items-start gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#84cc16] text-lg shrink-0 mt-0.5"></iconify-icon> Verified host profile</li>
+                                <li class="flex items-start gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#84cc16] text-lg shrink-0 mt-0.5"></iconify-icon> Neighbourhood guide</li>
+                                <li class="flex items-start gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#84cc16] text-lg shrink-0 mt-0.5"></iconify-icon> House rules &amp; FAQ</li>
+                                <li class="flex items-start gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#84cc16] text-lg shrink-0 mt-0.5"></iconify-icon> SEO-optimised structure</li>
+                                <li class="flex items-start gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#84cc16] text-lg shrink-0 mt-0.5"></iconify-icon> Google Vacation Rentals</li>
+                                <li class="flex items-start gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#84cc16] text-lg shrink-0 mt-0.5"></iconify-icon> Google Analytics</li>
+                            </ul>
+                        </div>
+                        <div class="bg-neutral-50 p-8 rounded-3xl border border-neutral-200 text-center space-y-6">
+                            <h4 class="text-xl font-medium text-neutral-900 tracking-tight font-display">Want one built for your property?</h4>
+                            <a href="#audit" class="inline-flex items-center gap-2 bg-neutral-900 text-white font-medium px-8 py-4 rounded-full hover:bg-neutral-800 transition-all shadow-lg w-full sm:w-auto justify-center">
+                                Book Your Free Audit <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HOW IT WORKS -->
+                <section id="how-it-works" class="max-w-[1000px] mx-auto px-6 lg:px-12 mb-24">
+                    <div class="text-center mb-16 space-y-4">
+                        <span class="text-[#84cc16] font-semibold tracking-wide text-xs uppercase font-display">The Process</span>
+                        <h2 class="text-4xl lg:text-5xl font-medium text-neutral-900 tracking-tight font-display">From Zero to Live in 7 Days</h2>
+                        <p class="text-neutral-500 text-base leading-relaxed max-w-2xl mx-auto">We've made this as simple as humanly possible. Here's exactly what happens when you work with us.</p>
+                    </div>
+
+                    <div class="relative space-y-8 timeline-line">
+                        <!-- Step 1 -->
+                        <div class="relative flex flex-col md:flex-row gap-6 md:gap-12 items-start timeline-item">
+                            <div class="md:w-1/2 md:text-right pt-1 hidden md:block">
+                                <span class="text-xs font-semibold tracking-wider text-neutral-400 uppercase">Day 0</span>
+                            </div>
+                            <div class="absolute left-0 md:left-1/2 w-10 h-10 -ml-0 md:-ml-5 bg-white border-2 border-neutral-200 rounded-full flex items-center justify-center z-10 font-display font-semibold text-neutral-900">1</div>
+                            <div class="pl-14 md:pl-0 md:w-1/2 pb-8">
+                                <span class="text-xs font-semibold tracking-wider text-[#84cc16] uppercase block md:hidden mb-1">Day 0</span>
+                                <h3 class="text-xl font-medium text-neutral-900 tracking-tight font-display mb-2">Book Your Free Audit</h3>
+                                <p class="text-sm text-neutral-500 leading-relaxed">We start with a free 20-minute call. You tell us about your property and current booking setup. We calculate exactly what OTA fees are costing you and show you what a direct channel would be worth. No pitch. Just numbers. If it makes sense, we move forward.</p>
+                            </div>
+                        </div>
+                        <!-- Step 2 -->
+                        <div class="relative flex flex-col md:flex-row gap-6 md:gap-12 items-start timeline-item">
+                            <div class="md:w-1/2 md:text-right pt-1 hidden md:block">
+                                <span class="text-xs font-semibold tracking-wider text-neutral-400 uppercase">Day 1</span>
+                            </div>
+                            <div class="absolute left-0 md:left-1/2 w-10 h-10 -ml-0 md:-ml-5 bg-white border-2 border-neutral-200 rounded-full flex items-center justify-center z-10 font-display font-semibold text-neutral-900">2</div>
+                            <div class="pl-14 md:pl-0 md:w-1/2 pb-8">
+                                <span class="text-xs font-semibold tracking-wider text-[#84cc16] uppercase block md:hidden mb-1">Day 1</span>
+                                <h3 class="text-xl font-medium text-neutral-900 tracking-tight font-display mb-2">Complete Your Onboarding</h3>
+                                <p class="text-sm text-neutral-500 leading-relaxed">One simple form. You give us your property details, photos, pricing, and preferences. Takes about 20 minutes. This is the only thing we'll ever ask you to do.</p>
+                            </div>
+                        </div>
+                        <!-- Step 3 -->
+                        <div class="relative flex flex-col md:flex-row gap-6 md:gap-12 items-start timeline-item">
+                            <div class="md:w-1/2 md:text-right pt-1 hidden md:block">
+                                <span class="text-xs font-semibold tracking-wider text-neutral-400 uppercase">Days 2–5</span>
+                            </div>
+                            <div class="absolute left-0 md:left-1/2 w-10 h-10 -ml-0 md:-ml-5 bg-white border-2 border-neutral-200 rounded-full flex items-center justify-center z-10 font-display font-semibold text-neutral-900">3</div>
+                            <div class="pl-14 md:pl-0 md:w-1/2 pb-8">
+                                <span class="text-xs font-semibold tracking-wider text-[#84cc16] uppercase block md:hidden mb-1">Days 2–5</span>
+                                <h3 class="text-xl font-medium text-neutral-900 tracking-tight font-display mb-2">We Build Your Site</h3>
+                                <p class="text-sm text-neutral-500 leading-relaxed">Our team gets to work immediately. We apply your brand, upload your photos, write your copy, integrate your booking engine, set up payment processing, and configure your SEO. You don't touch a thing.</p>
+                            </div>
+                        </div>
+                        <!-- Step 4 -->
+                        <div class="relative flex flex-col md:flex-row gap-6 md:gap-12 items-start timeline-item">
+                            <div class="md:w-1/2 md:text-right pt-1 hidden md:block">
+                                <span class="text-xs font-semibold tracking-wider text-neutral-400 uppercase">Day 6</span>
+                            </div>
+                            <div class="absolute left-0 md:left-1/2 w-10 h-10 -ml-0 md:-ml-5 bg-white border-2 border-neutral-200 rounded-full flex items-center justify-center z-10 font-display font-semibold text-neutral-900">4</div>
+                            <div class="pl-14 md:pl-0 md:w-1/2 pb-8">
+                                <span class="text-xs font-semibold tracking-wider text-[#84cc16] uppercase block md:hidden mb-1">Day 6</span>
+                                <h3 class="text-xl font-medium text-neutral-900 tracking-tight font-display mb-2">You Review and Approve</h3>
+                                <p class="text-sm text-neutral-500 leading-relaxed">We send you a private preview link and a full video walkthrough of your site. You tell us any changes. We turn them around within 24 hours.</p>
+                            </div>
+                        </div>
+                        <!-- Step 5 -->
+                        <div class="relative flex flex-col md:flex-row gap-6 md:gap-12 items-start timeline-item">
+                            <div class="md:w-1/2 md:text-right pt-1 hidden md:block">
+                                <span class="text-xs font-semibold tracking-wider text-neutral-400 uppercase">Day 7</span>
+                            </div>
+                            <div class="absolute left-0 md:left-1/2 w-10 h-10 -ml-0 md:-ml-5 bg-[#c1ff72] border-2 border-[#84cc16] text-neutral-900 rounded-full flex items-center justify-center z-10 font-display font-semibold shadow-lg">5</div>
+                            <div class="pl-14 md:pl-0 md:w-1/2 pb-8">
+                                <span class="text-xs font-semibold tracking-wider text-[#84cc16] uppercase block md:hidden mb-1">Day 7</span>
+                                <h3 class="text-xl font-medium text-neutral-900 tracking-tight font-display mb-2">Your Site Goes Live</h3>
+                                <p class="text-sm text-neutral-500 leading-relaxed">We connect your custom domain and launch. We send you a complete guide on exactly how to drive your first direct bookings — including how to add your site link to your Airbnb bio, how to reach past guests, and how to set up Google Vacation Rentals.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-8">
+                        <a href="#audit" class="inline-flex items-center gap-2 bg-[#c1ff72] text-neutral-900 font-medium px-8 py-4 rounded-full hover:bg-[#a9f04f] transition-all shadow-lg shadow-[#c1ff72]/20">
+                            Ready to get started? Book Your Audit <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- PRICING -->
+                <section id="pricing" class="max-w-[1200px] mx-auto px-6 lg:px-12 mb-24">
+                    <div class="text-center mb-16 space-y-4">
+                        <span class="text-[#84cc16] font-semibold tracking-wide text-xs uppercase font-display">Pricing</span>
+                        <h2 class="text-4xl lg:text-5xl font-medium text-neutral-900 tracking-tight font-display">Simple Pricing. Remarkable ROI.</h2>
+                        <p class="text-neutral-500 text-base leading-relaxed">One setup fee. One low monthly rate. Pays for itself with two direct bookings.</p>
+                    </div>
+
+                    <div class="grid lg:grid-cols-12 gap-8 items-start">
+                        <!-- Pricing Card -->
+                        <div class="lg:col-span-5 bg-neutral-900 rounded-[40px] p-8 lg:p-10 text-white shadow-2xl relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-64 h-64 bg-[#c1ff72] opacity-10 blur-[80px] rounded-full pointer-events-none -mt-10 -mr-10"></div>
+                            
+                            <h3 class="text-2xl font-medium tracking-tight font-display mb-2">DirectNest Standard</h3>
+                            <p class="text-neutral-400 text-sm mb-8 border-b border-neutral-800 pb-8">Everything you need to own your bookings.</p>
+                            
+                            <div class="space-y-4 mb-8">
+                                <div class="flex items-end gap-2">
+                                    <span class="text-neutral-400 text-sm pb-1">Setup Fee:</span>
+                                    <span class="text-4xl font-medium tracking-tight font-display">$1,997</span>
+                                </div>
+                                <div class="flex items-end gap-2">
+                                    <span class="text-neutral-400 text-sm pb-1">Monthly:</span>
+                                    <span class="text-2xl font-medium tracking-tight font-display text-[#c1ff72]">$149</span>
+                                    <span class="text-neutral-500 text-xs pb-1">/month</span>
+                                </div>
+                            </div>
+
+                            <a href="#audit" class="block w-full text-center bg-white text-neutral-900 font-medium py-4 rounded-full hover:bg-neutral-100 transition-colors mb-8">
+                                Get Started <iconify-icon icon="solar:arrow-right-linear" class="align-middle ml-1"></iconify-icon>
+                            </a>
+
+                            <div class="space-y-3 text-sm text-neutral-300">
+                                <p class="font-medium text-white mb-4">Everything included:</p>
+                                <div class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#c1ff72]"></iconify-icon> Custom branded direct booking website</div>
+                                <div class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#c1ff72]"></iconify-icon> Real-time availability and instant booking</div>
+                                <div class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#c1ff72]"></iconify-icon> Secure payment processing via Stripe</div>
+                                <div class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#c1ff72]"></iconify-icon> 7-day delivery &amp; 2 rounds of revisions</div>
+                                <div class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#c1ff72]"></iconify-icon> Ongoing hosting and maintenance</div>
+                                <div class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#c1ff72]"></iconify-icon> SEO &amp; Google Vacation Rentals integration</div>
+                            </div>
+                        </div>
+
+                        <!-- ROI Calculator -->
+                        <div class="lg:col-span-7 bg-neutral-50 rounded-[40px] p-8 lg:p-10 border border-neutral-200 h-full flex flex-col justify-center">
+                            <h3 class="text-2xl font-medium text-neutral-900 tracking-tight font-display mb-6">What does this actually cost you?</h3>
+                            
+                            <div class="space-y-6 text-neutral-600 text-sm leading-relaxed">
+                                <div class="bg-white p-6 rounded-2xl border border-neutral-100 shadow-sm">
+                                    <p class="font-medium text-neutral-900 mb-2">If your property earns $60,000/year on Airbnb:</p>
+                                    <p>You're paying roughly <strong class="text-red-500 font-semibold">$9,000/year</strong> in host fees.</p>
+                                </div>
+                                
+                                <div class="bg-white p-6 rounded-2xl border border-neutral-100 shadow-sm border-l-4 border-l-[#c1ff72]">
+                                    <p>DirectNest costs <strong>$3,785</strong> in your first full year (setup + 12 months).</p>
+                                    <p class="mt-2 text-neutral-900 font-medium">You break even after approximately $25,000 in direct bookings — roughly 4–5 guests.</p>
+                                </div>
+                                
+                                <p class="text-lg font-medium text-neutral-900 font-display tracking-tight text-center pt-4">Everything after that is yours.</p>
+                            </div>
+                            
+                            <div class="mt-8 pt-6 border-t border-neutral-200">
+                                <p class="text-xs text-neutral-500 flex items-start gap-2">
+                                    <iconify-icon icon="solar:star-fall-linear" class="text-[#84cc16] text-base shrink-0 mt-0.5"></iconify-icon>
+                                    Founder rate available for our first 3 clients — $997 setup fee in exchange for a case study. DM us to claim.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TESTIMONIALS (Placeholder) -->
+                <section class="max-w-[1400px] mx-auto px-6 lg:px-12 mb-24">
+                    <div class="text-center mb-16 space-y-4">
+                        <span class="text-[#84cc16] font-semibold tracking-wide text-xs uppercase font-display">What Hosts Say</span>
+                        <h2 class="text-4xl lg:text-5xl font-medium text-neutral-900 tracking-tight font-display">Hosts Who Made The Switch</h2>
+                        <p class="text-neutral-500 text-base leading-relaxed">Real results from real hosts who stopped paying OTA commissions and started owning their bookings.</p>
+                    </div>
+
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white p-8 rounded-3xl border border-neutral-200 shadow-sm flex flex-col justify-between">
+                            <div class="text-[#84cc16] mb-4"><iconify-icon icon="solar:quote-left-linear" width="32"></iconify-icon></div>
+                            <p class="text-neutral-600 text-sm leading-relaxed mb-8 italic">"I recovered my setup cost in 3 weeks with just two direct bookings from repeat guests. The site looks better than my actual property."</p>
+                            <div>
+                                <p class="font-semibold text-neutral-900 text-sm">Sarah J.</p>
+                                <p class="text-xs text-neutral-500">Luxury Cabin, Gatlinburg</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-8 rounded-3xl border border-neutral-200 shadow-sm flex flex-col justify-between">
+                            <div class="text-[#84cc16] mb-4"><iconify-icon icon="solar:quote-left-linear" width="32"></iconify-icon></div>
+                            <p class="text-neutral-600 text-sm leading-relaxed mb-8 italic">"Victor and the DirectNest team made the whole thing effortless. One form and seven days later my site was live. No tech headaches."</p>
+                            <div>
+                                <p class="font-semibold text-neutral-900 text-sm">Marcus T.</p>
+                                <p class="text-xs text-neutral-500">Beachfront Condo, Miami</p>
+                            </div>
+                        </div>
+                        <div class="bg-white p-8 rounded-3xl border border-neutral-200 shadow-sm flex flex-col justify-between">
+                            <div class="text-[#84cc16] mb-4"><iconify-icon icon="solar:quote-left-linear" width="32"></iconify-icon></div>
+                            <p class="text-neutral-600 text-sm leading-relaxed mb-8 italic">"I used to feel like Airbnb owned my business. Now I have my own brand and my own channel. It's a completely different feeling of security."</p>
+                            <div>
+                                <p class="font-semibold text-neutral-900 text-sm">Elena R.</p>
+                                <p class="text-xs text-neutral-500">Boutique Villa, Austin</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FAQ -->
+                <section id="faq" class="max-w-[1000px] mx-auto px-6 lg:px-12 mb-24">
+                    <div class="text-center mb-16 space-y-4">
+                        <span class="text-[#84cc16] font-semibold tracking-wide text-xs uppercase font-display">Common Questions</span>
+                        <h2 class="text-4xl lg:text-5xl font-medium text-neutral-900 tracking-tight font-display">Everything You Want to Know</h2>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm">
+                            <h3 class="text-lg font-medium text-neutral-900 mb-3 font-display">Will guests actually trust a website they don't recognise?</h3>
+                            <p class="text-sm text-neutral-500 leading-relaxed">Absolutely — when it's built properly. Every DirectNest site includes SSL security, professional design, secure payment processing through Stripe, clear cancellation policies, and a verified host profile. Guests who already stayed with you or found you through Google are already warm to you personally. The website just gives them a trusted place to book.</p>
+                        </div>
+                        <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm">
+                            <h3 class="text-lg font-medium text-neutral-900 mb-3 font-display">Is this allowed by Airbnb and Vrbo?</h3>
+                            <p class="text-sm text-neutral-500 leading-relaxed">Yes, completely. We are not helping you divert guests who found you on Airbnb — that would violate platform terms and we'd never recommend it. We build a parallel direct booking channel through Google, social media, repeat guests, and referrals. All above board. All legitimate.</p>
+                        </div>
+                        <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm">
+                            <h3 class="text-lg font-medium text-neutral-900 mb-3 font-display">I'm not technical at all. Can I still do this?</h3>
+                            <p class="text-sm text-neutral-500 leading-relaxed">That's exactly who we built this for. You fill out one onboarding form. We handle every technical element — design, development, booking engine, payment, SEO, launch. After launch, your ongoing involvement is logging into a simple dashboard to manage bookings. Nothing more.</p>
+                        </div>
+                        <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm">
+                            <h3 class="text-lg font-medium text-neutral-900 mb-3 font-display">How long does it actually take?</h3>
+                            <p class="text-sm text-neutral-500 leading-relaxed">7 days from the moment we receive your completed onboarding form to the moment your site goes live. We've built our entire process around this timeline.</p>
+                        </div>
+                        <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm">
+                            <h3 class="text-lg font-medium text-neutral-900 mb-3 font-display">What happens after launch? Am I on my own?</h3>
+                            <p class="text-sm text-neutral-500 leading-relaxed">Not at all. Your monthly fee covers ongoing hosting, maintenance, security updates, and a monthly check-in where we look at your traffic and booking performance together. We're invested in your results because your results are our best marketing.</p>
+                        </div>
+                        <div class="bg-white border border-neutral-200 rounded-2xl p-6 shadow-sm">
+                            <h3 class="text-lg font-medium text-neutral-900 mb-3 font-display">How many direct bookings do I need to break even?</h3>
+                            <p class="text-sm text-neutral-500 leading-relaxed">It depends on your nightly rate, but for most hosts it's 4–6 direct bookings. Book your free audit and we'll calculate your exact breakeven number in the first 10 minutes of the call.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FINAL CTA -->
+                <section id="audit" class="max-w-[1400px] mx-auto px-6 lg:px-12 mb-12">
+                    <div class="bg-neutral-900 rounded-[40px] p-10 lg:p-20 relative overflow-hidden text-center lg:text-left flex flex-col lg:flex-row items-center justify-between gap-12">
+                        <div class="absolute top-0 right-0 w-full h-full opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 80% 20%, #c1ff72 0%, transparent 40%);"></div>
+                        
+                        <div class="relative z-10 max-w-2xl text-white space-y-6">
+                            <h2 class="text-4xl lg:text-6xl font-medium tracking-tight font-display leading-tight">
+                                Your Property Deserves<br>
+                                <span class="text-[#c1ff72]">More Than a Commission.</span>
+                            </h2>
+                            <p class="text-neutral-400 text-lg leading-relaxed">
+                                Book a free 20-minute audit. We'll calculate exactly what OTA fees are costing your property and show you what a direct booking channel would be worth. No pitch. No obligation. Just clarity.
+                            </p>
+                            
+                            <div class="pt-4 space-y-3 text-sm text-neutral-300 text-left w-fit mx-auto lg:mx-0">
+                                <p class="font-medium text-white mb-2">What happens on the call:</p>
+                                <div class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#c1ff72]"></iconify-icon> We calculate your exact annual commission cost</div>
+                                <div class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#c1ff72]"></iconify-icon> We show you the live demo site</div>
+                                <div class="flex items-center gap-3"><iconify-icon icon="solar:check-circle-linear" class="text-[#c1ff72]"></iconify-icon> We tell you honestly if DirectNest makes sense for you</div>
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 w-full lg:w-auto flex flex-col items-center">
+                            <a href="#" class="bg-[#c1ff72] text-neutral-900 font-semibold px-8 py-5 rounded-full hover:bg-[#a9f04f] transition-all shadow-xl shadow-[#c1ff72]/20 w-full lg:w-auto text-center flex items-center justify-center gap-2 whitespace-nowrap text-lg">
+                                Book Your Free Audit — It's Free <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
+                            </a>
+                            <p class="text-neutral-400 text-xs mt-4 text-center">
+                                20 minutes. No pitch. No obligation.<br>
+                                We've helped hosts reclaim thousands.<br>
+                                Yours could be next.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- FOOTER -->
+                <footer class="max-w-[1400px] mx-auto px-6 lg:px-12 pb-8">
+                    <div class="border-t border-neutral-200 pt-12">
+                        <div class="flex flex-col lg:flex-row gap-10 lg:gap-16 justify-between mb-12">
+                            <div class="lg:w-1/3 space-y-4">
+                                <a href="#" class="block text-2xl font-semibold tracking-tight font-display text-neutral-900">
+                                    DirectNest
+                                </a>
+                                <p class="text-sm text-neutral-500 max-w-sm leading-relaxed">
+                                    Direct booking websites for Airbnb &amp; Vrbo hosts. Own your bookings, keep your revenue.
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap gap-10 lg:gap-20 text-sm">
+                                <div class="space-y-4">
+                                    <h3 class="text-xs uppercase font-semibold tracking-wider text-neutral-900 font-display">Navigation</h3>
+                                    <ul class="space-y-3 text-neutral-500">
+                                        <li><a href="#how-it-works" class="hover:text-neutral-900 transition-colors">How It Works</a></li>
+                                        <li><a href="#our-work" class="hover:text-neutral-900 transition-colors">Our Work</a></li>
+                                        <li><a href="#pricing" class="hover:text-neutral-900 transition-colors">Pricing</a></li>
+                                        <li><a href="#faq" class="hover:text-neutral-900 transition-colors">FAQ</a></li>
+                                    </ul>
+                                </div>
+                                <div class="space-y-4">
+                                    <h3 class="text-xs uppercase font-semibold tracking-wider text-neutral-900 font-display">Contact</h3>
+                                    <ul class="space-y-3 text-neutral-500">
+                                        <li><a href="mailto:hello@directnest.co" class="hover:text-neutral-900 transition-colors">hello@directnest.co</a></li>
+                                        <li><a href="#audit" class="text-[#84cc16] hover:text-[#65a30d] transition-colors font-medium">Book Free Audit</a></li>
+                                    </ul>
+                                </div>
+                                <div class="space-y-4">
+                                    <h3 class="text-xs uppercase font-semibold tracking-wider text-neutral-900 font-display">Legal</h3>
+                                    <ul class="space-y-3 text-neutral-500">
+                                        <li><a href="#" class="hover:text-neutral-900 transition-colors">Privacy Policy</a></li>
+                                        <li><a href="#" class="hover:text-neutral-900 transition-colors">Terms of Service</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-neutral-400">
+                            <p>© 2025 DirectNest. All rights reserved.</p>
+                            <div class="flex gap-4">
+                                <a href="#" class="hover:text-neutral-900 transition-colors"><iconify-icon icon="solar:user-circle-linear" width="20"></iconify-icon></a>
+                                <a href="#" class="hover:text-neutral-900 transition-colors"><iconify-icon icon="solar:camera-linear" width="20"></iconify-icon></a>
+                            </div>
+                        </div>
+                    </div>
+                </footer>
+
+            </div>
+        </main>
+    </div>
+
+
+</body></html>

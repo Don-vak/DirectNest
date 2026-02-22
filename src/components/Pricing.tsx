@@ -5,13 +5,13 @@ export function Pricing() {
         <section id="pricing" className="max-w-[1200px] mx-auto px-6 lg:px-12 mb-24">
             <div className="text-center mb-16 space-y-4">
                 <span className="text-[#84cc16] font-semibold tracking-wide text-xs uppercase font-display">Pricing</span>
-                <h2 className="text-4xl lg:text-5xl font-medium text-neutral-900 tracking-tight font-display">Simple Pricing. Remarkable ROI.</h2>
-                <p className="text-neutral-500 text-base leading-relaxed">One setup fee. One low monthly rate. Pays for itself with two direct bookings.</p>
+                <h2 className="text-4xl lg:text-5xl font-medium text-neutral-900 dark:text-neutral-100 tracking-tight font-display">Simple Pricing. Remarkable ROI.</h2>
+                <p className="text-neutral-500 dark:text-neutral-400 text-base leading-relaxed">One setup fee. One low monthly rate. Pays for itself with two direct bookings.</p>
             </div>
 
             <div className="grid lg:grid-cols-12 gap-8 items-start">
                 {/* Pricing Card */}
-                <div className="lg:col-span-5 bg-neutral-900 rounded-[40px] p-8 lg:p-10 text-white shadow-2xl relative overflow-hidden">
+                <div className="lg:col-span-5 bg-neutral-900 dark:bg-neutral-950 dark:border dark:border-neutral-800 rounded-[40px] p-8 lg:p-10 text-white shadow-2xl relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-64 h-64 bg-[#c1ff72] opacity-10 blur-[80px] rounded-full pointer-events-none -mt-10 -mr-10"></div>
 
                     <h3 className="text-2xl font-medium tracking-tight font-display mb-2">DirectNest Standard</h3>
@@ -45,25 +45,25 @@ export function Pricing() {
                 </div>
 
                 {/* ROI Calculator */}
-                <div className="lg:col-span-7 bg-neutral-50 rounded-[40px] p-8 lg:p-10 border border-neutral-200 h-full flex flex-col justify-center">
-                    <h3 className="text-2xl font-medium text-neutral-900 tracking-tight font-display mb-6">What does this actually cost you?</h3>
+                <div className="lg:col-span-7 bg-neutral-50 dark:bg-neutral-900/40 rounded-[40px] p-8 lg:p-10 border border-neutral-200 dark:border-neutral-800/60 h-full flex flex-col justify-center">
+                    <h3 className="text-2xl font-medium text-neutral-900 dark:text-neutral-100 tracking-tight font-display mb-6">What does this actually cost you?</h3>
 
-                    <div className="space-y-6 text-neutral-600 text-sm leading-relaxed">
-                        <div className="bg-white p-6 rounded-2xl border border-neutral-100 shadow-sm">
-                            <p className="font-medium text-neutral-900 mb-2">If your property earns $60,000/year on Airbnb:</p>
+                    <div className="space-y-6 text-neutral-600 dark:text-neutral-400 text-sm leading-relaxed">
+                        <div className="bg-white dark:bg-neutral-950 p-6 rounded-2xl border border-neutral-100 dark:border-neutral-800 shadow-sm">
+                            <p className="font-medium text-neutral-900 dark:text-neutral-100 mb-2">If your property earns $60,000/year on Airbnb:</p>
                             <p>You&apos;re paying roughly <strong className="text-red-500 font-semibold">$9,000/year</strong> in host fees.</p>
                         </div>
 
-                        <div className="bg-white p-6 rounded-2xl border border-neutral-100 shadow-sm border-l-4 border-l-[#c1ff72]">
+                        <div className="bg-white dark:bg-neutral-950 p-6 rounded-2xl border border-neutral-100 dark:border-neutral-800 shadow-sm border-l-4 border-l-[#c1ff72] dark:border-l-[#c1ff72]">
                             <p>DirectNest costs <strong>$3,785</strong> in your first full year (setup + 12 months).</p>
-                            <p className="mt-2 text-neutral-900 font-medium">You break even after approximately $25,000 in direct bookings — roughly 4–5 guests.</p>
+                            <p className="mt-2 text-neutral-900 dark:text-neutral-100 font-medium">You break even after approximately $25,000 in direct bookings — roughly 4–5 guests.</p>
                         </div>
 
-                        <p className="text-lg font-medium text-neutral-900 font-display tracking-tight text-center pt-4">Everything after that is yours.</p>
+                        <p className="text-lg font-medium text-neutral-900 dark:text-neutral-100 font-display tracking-tight text-center pt-4">Everything after that is yours.</p>
                     </div>
 
-                    <div className="mt-8 pt-6 border-t border-neutral-200">
-                        <p className="text-xs text-neutral-500 flex items-start gap-2">
+                    <div className="mt-8 pt-6 border-t border-neutral-200 dark:border-neutral-800/60">
+                        <p className="text-xs text-neutral-500 dark:text-neutral-500 flex items-start gap-2">
                             <iconify-icon icon="solar:star-fall-linear" className="text-[#84cc16] text-base shrink-0 mt-0.5"></iconify-icon>
                             Founder rate available for our first 3 clients — $997 setup fee in exchange for a case study. DM us to claim.
                         </p>

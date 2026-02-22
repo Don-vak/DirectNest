@@ -3,7 +3,7 @@ import Link from 'next/link';
 export function CTA() {
     return (
         <section id="audit" className="max-w-[1400px] mx-auto px-6 lg:px-12 mb-12">
-            <div className="bg-neutral-900 rounded-[40px] p-10 lg:p-20 relative overflow-hidden text-center lg:text-left flex flex-col lg:flex-row items-center justify-between gap-12">
+            <div className="bg-neutral-900 dark:bg-neutral-950 dark:border dark:border-neutral-800 rounded-[40px] p-10 lg:p-20 relative overflow-hidden text-center lg:text-left flex flex-col lg:flex-row items-center justify-between gap-12">
                 <div className="absolute top-0 right-0 w-full h-full opacity-20 pointer-events-none" style={{ backgroundImage: "radial-gradient(circle at 80% 20%, #c1ff72 0%, transparent 40%)" }}></div>
 
                 <div className="relative z-10 max-w-2xl text-white space-y-6">

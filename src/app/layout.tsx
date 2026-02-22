@@ -18,20 +18,24 @@ export const metadata: Metadata = {
   description: "Direct booking websites for Airbnb & Vrbo hosts. Own your bookings, keep your revenue.",
 };
 
+import { ThemeProvider } from "@/components/ThemeProvider";
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <head>
         <Script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" strategy="beforeInteractive" />
       </head>
       <body
-        className={`${geistSans.variable} ${montserrat.variable} min-h-screen overflow-x-hidden selection:bg-[#c1ff72] selection:text-neutral-900 text-neutral-900 font-sans bg-neutral-100 relative antialiased`}
+        className={`${geistSans.variable} ${montserrat.variable} min-h-screen overflow-x-hidden selection:bg-[#c1ff72] selection:text-neutral-900 text-neutral-900 dark:text-neutral-100 font-sans bg-neutral-100 dark:bg-neutral-950 relative antialiased`}
       >
-        {children}
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

@@ -24,7 +24,7 @@ export function Pricing() {
                         </div>
                         <div className="flex items-end gap-2">
                             <span className="text-neutral-400 text-sm pb-1">Monthly:</span>
-                            <span className="text-2xl font-medium tracking-tight font-display text-[#c1ff72]">$34</span>
+                            <span className="text-2xl font-medium tracking-tight font-display text-[#c1ff72]">$49</span>
                             <span className="text-neutral-500 text-xs pb-1">/month</span>
                         </div>
                     </div>
@@ -55,8 +55,8 @@ export function Pricing() {
                         </div>
 
                         <div className="bg-white dark:bg-neutral-950 p-6 rounded-2xl border border-neutral-100 dark:border-neutral-800 shadow-sm border-l-4 border-l-[#c1ff72] dark:border-l-[#c1ff72]">
-                            <p>DirectNest costs <strong>$1,856</strong> in your first full year (setup + 12 months).</p>
-                            <p className="mt-2 text-neutral-900 dark:text-neutral-100 font-medium">You break even after approximately $12,500 in direct bookings — roughly 2–3 guests.</p>
+                            <p>DirectNest costs <strong>$2,036</strong> in your first full year (setup + 12 months).</p>
+                            <p className="mt-2 text-neutral-900 dark:text-neutral-100 font-medium">You break even after approximately $13,500 in direct bookings — roughly 2–3 guests.</p>
                         </div>
 
                         <p className="text-lg font-medium text-neutral-900 dark:text-neutral-100 font-display tracking-tight text-center pt-4">Everything after that is yours.</p>

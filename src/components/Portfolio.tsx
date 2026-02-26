@@ -21,15 +21,15 @@ export function Portfolio() {
                         <iconify-icon icon="solar:lock-keyhole-minimalistic-linear"></iconify-icon> obsidian123.vercel.app
                     </div>
                 </div>
-                <div className="aspect-video w-full bg-neutral-900 relative overflow-hidden flex items-center justify-center group">
+                <Link href="https://obsidian123.vercel.app" target="_blank" rel="noopener noreferrer" className="block aspect-video w-full bg-neutral-900 relative overflow-hidden flex items-center justify-center group cursor-pointer">
                     {/* Placeholder for Demo Image */}
                     <div className="absolute inset-0 bg-neutral-800">
-                        <div className="w-full h-full opacity-30 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?q=80&w=2670&auto=format&fit=crop')" }}></div>
+                        <div className="w-full h-full opacity-30 bg-cover bg-center transition-transform duration-700 group-hover:scale-105" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?q=80&w=2670&auto=format&fit=crop')" }}></div>
                     </div>
-                    <Link href="#" className="relative z-10 bg-white/10 backdrop-blur-md border border-white/20 text-white font-medium px-6 py-3 rounded-full flex items-center gap-2 hover:bg-white/20 transition-all opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 duration-300">
+                    <div className="relative z-10 bg-white/10 backdrop-blur-md border border-white/20 text-white font-medium px-6 py-3 rounded-full flex items-center gap-2 hover:bg-white/20 transition-all opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 duration-300">
                         View Live Site <iconify-icon icon="solar:global-linear"></iconify-icon>
-                    </Link>
-                </div>
+                    </div>
+                </Link>
             </div>
 
             <div className="grid md:grid-cols-2 gap-12 items-center">

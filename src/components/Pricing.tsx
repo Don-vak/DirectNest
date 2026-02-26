@@ -29,7 +29,7 @@ export function Pricing() {
                         </div>
                     </div>
 
-                    <Link href="#audit" className="block w-full text-center bg-white text-neutral-900 font-medium py-4 rounded-full hover:bg-neutral-100 transition-colors mb-8">
+                    <Link href="https://calendly.com/directnest-agency/30min" target="_blank" rel="noopener noreferrer" className="block w-full text-center bg-white text-neutral-900 font-medium py-4 rounded-full hover:bg-neutral-100 transition-colors mb-8">
                         Get Started <iconify-icon icon="solar:arrow-right-linear" className="align-middle ml-1"></iconify-icon>
                     </Link>
 

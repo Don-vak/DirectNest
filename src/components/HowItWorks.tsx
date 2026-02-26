@@ -73,7 +73,7 @@ export function HowItWorks() {
             </div>
 
             <div className="text-center mt-8">
-                <Link href="#audit" className="inline-flex items-center gap-2 bg-[#c1ff72] text-neutral-900 font-medium px-8 py-4 rounded-full hover:bg-[#a9f04f] transition-all shadow-lg shadow-[#c1ff72]/20">
+                <Link href="https://calendly.com/directnest-agency/30min" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-[#c1ff72] text-neutral-900 font-medium px-8 py-4 rounded-full hover:bg-[#a9f04f] transition-all shadow-lg shadow-[#c1ff72]/20">
                     Ready to get started? Book Your Audit <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
                 </Link>
             </div>

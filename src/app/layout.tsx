@@ -31,7 +31,7 @@ export default function RootLayout({
         <Script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js" strategy="beforeInteractive" />
       </head>
       <body
-        className={`${geistSans.variable} ${montserrat.variable} min-h-screen overflow-x-hidden selection:bg-[#c1ff72] selection:text-neutral-900 text-neutral-900 dark:text-neutral-100 font-sans bg-neutral-100 dark:bg-neutral-950 relative antialiased`}
+        className={`${geistSans.variable} ${montserrat.variable} min-h-screen overflow-x-hidden selection:bg-[#c1ff72] selection:text-neutral-900 text-neutral-900 dark:text-neutral-100 font-sans bg-neutral-100 dark:bg-black relative antialiased`}
       >
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           {children}

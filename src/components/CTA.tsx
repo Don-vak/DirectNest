@@ -24,7 +24,7 @@ export function CTA() {
                 </div>
 
                 <div className="relative z-10 w-full lg:w-auto flex flex-col items-center">
-                    <Link href="#" className="bg-[#c1ff72] text-neutral-900 font-semibold px-8 py-5 rounded-full hover:bg-[#a9f04f] transition-all shadow-xl shadow-[#c1ff72]/20 w-full lg:w-auto text-center flex items-center justify-center gap-2 whitespace-nowrap text-lg">
+                    <Link href="https://calendly.com/directnest-agency/30min" target="_blank" rel="noopener noreferrer" className="bg-[#c1ff72] text-neutral-900 font-semibold px-8 py-5 rounded-full hover:bg-[#a9f04f] transition-all shadow-xl shadow-[#c1ff72]/20 w-full lg:w-auto text-center flex items-center justify-center gap-2 whitespace-nowrap text-lg">
                         Book Your Free Audit — It&apos;s Free <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
                     </Link>
                     <p className="text-neutral-400 text-xs mt-4 text-center">

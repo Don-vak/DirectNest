@@ -27,7 +27,7 @@ export function Footer() {
                             <h3 className="text-xs uppercase font-semibold tracking-wider text-neutral-900 dark:text-neutral-100 font-display">Contact</h3>
                             <ul className="space-y-3 text-neutral-500 dark:text-neutral-400">
                                 <li><a href="mailto:hello@directnest.co" className="hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">hello@directnest.co</a></li>
-                                <li><Link href="#audit" className="text-[#84cc16] hover:text-[#c1ff72] transition-colors font-medium">Book Free Audit</Link></li>
+                                <li><Link href="https://calendly.com/directnest-agency/30min" target="_blank" rel="noopener noreferrer" className="text-[#84cc16] hover:text-[#c1ff72] transition-colors font-medium">Book Free Audit</Link></li>
                             </ul>
                         </div>
                         <div className="space-y-4">

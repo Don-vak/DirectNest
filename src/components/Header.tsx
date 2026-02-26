@@ -16,7 +16,7 @@ export function Header() {
                 </nav>
                 <div className="flex items-center gap-4">
                     <ThemeToggle />
-                    <Link href="#audit" className="bg-neutral-900 dark:bg-white text-[#c1ff72] dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all font-medium px-4 py-2 lg:px-5 lg:py-2.5 rounded-full text-xs lg:text-sm flex items-center gap-2 group">
+                    <Link href="https://calendly.com/directnest-agency/30min" target="_blank" rel="noopener noreferrer" className="bg-neutral-900 dark:bg-white text-[#c1ff72] dark:text-neutral-900 hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all font-medium px-4 py-2 lg:px-5 lg:py-2.5 rounded-full text-xs lg:text-sm flex items-center gap-2 group">
                         Book Free Audit
                         <iconify-icon icon="solar:arrow-right-linear" style={{ strokeWidth: 1.5 }} className="group-hover:translate-x-1 transition-transform"></iconify-icon>
                     </Link>

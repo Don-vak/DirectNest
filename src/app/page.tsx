@@ -23,7 +23,7 @@ export default function Home() {
           <Hero />
 
           {/* WHITE BACKGROUND SECTION */}
-          <div className="bg-white w-full z-20 rounded-t-[40px] pt-20 pb-12 relative shadow-[0_-20px_40px_rgba(0,0,0,0.02)]">
+          <div className="bg-white dark:bg-neutral-950 w-full z-20 rounded-t-[40px] pt-20 pb-12 relative shadow-[0_-20px_40px_rgba(0,0,0,0.02)] dark:shadow-[0_-20px_40px_rgba(0,0,0,0.2)]">
             <Problem />
             <Solution />
             <Portfolio />

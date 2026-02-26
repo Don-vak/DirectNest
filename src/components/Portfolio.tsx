@@ -52,7 +52,7 @@ export function Portfolio() {
                 </div>
                 <div className="bg-neutral-50 dark:bg-neutral-900/50 p-8 rounded-3xl border border-neutral-200 dark:border-neutral-800 text-center space-y-6">
                     <h4 className="text-xl font-medium text-neutral-900 dark:text-neutral-100 tracking-tight font-display">Want one built for your property?</h4>
-                    <Link href="#audit" className="inline-flex items-center gap-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-medium px-8 py-4 rounded-full hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all shadow-lg w-full sm:w-auto justify-center">
+                    <Link href="https://calendly.com/directnest-agency/30min" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 font-medium px-8 py-4 rounded-full hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all shadow-lg w-full sm:w-auto justify-center">
                         Book Your Free Audit <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
                     </Link>
                 </div>

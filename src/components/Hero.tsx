@@ -21,7 +21,7 @@ export function Hero() {
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-4 pt-2 items-start sm:items-center">
-                    <Link href="#audit" className="glass-button all-unset cursor-pointer outline-none focus:outline-none z-30 pointer-events-auto text-base rounded-full relative group w-full sm:w-auto text-center">
+                    <Link href="https://calendly.com/directnest-agency/30min" target="_blank" rel="noopener noreferrer" className="glass-button all-unset cursor-pointer outline-none focus:outline-none z-30 pointer-events-auto text-base rounded-full relative group w-full sm:w-auto text-center">
                         <span className="button-text block select-none text-base lg:text-lg font-semibold text-neutral-900 dark:text-neutral-900 tracking-tight px-8 py-4 relative flex items-center justify-center gap-2">
                             Book Your Free Audit
                             <iconify-icon icon="solar:arrow-right-linear"></iconify-icon>
